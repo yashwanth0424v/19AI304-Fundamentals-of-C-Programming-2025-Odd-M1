@@ -165,7 +165,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    char ch;
+
+    // Prompt the user and read a single character
+    printf("Enter a character: ");
+    scanf(" %c", &ch); // Leading space ignores any leftover whitespace/newline
+
+    // Classify the character using nested ternary operators
+    ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))
+        ? (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+           ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U')
+            ? printf("'%c' is a Vowel.\n", ch)
+            : printf("'%c' is a Consonant.\n", ch)
+        : (ch >= '0' && ch <= '9')
+            ? printf("'%c' is a Digit.\n", ch)
+            : printf("'%c' is a Special Symbol.\n", ch);
+
+    return 0;
+}
 # Output:
+Enter a character: E
+'E' is a Vowel.
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
